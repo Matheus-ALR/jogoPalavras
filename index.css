@@ -1,218 +1,153 @@
-/* Importando uma fonte que lembra escrita à mão ou cartoons */
-@import url('https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Slackey&display=swap');
+/* Configurações Gerais */
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Gochi+Hand&display=swap');
 
 :root {
-    --cartao-base: #d2a679;    /* Cor de papelão clássica */
-    --cartao-escuro: #b08968;  /* Sombra do papelão */
+    --cartao-base: #d2a679;
+    --cartao-escuro: #b08968;
     --fita-adesiva: rgba(255, 255, 200, 0.6);
     --caneta-preta: #2d3436;
     --giz-branco: #ffffff;
 }
 
-/* Para o corpo do texto e botões */
 * {
     box-sizing: border-box;
-    font-family: 'Open Sans', sans-serif; /* A fonte mais legível */
+    font-family: 'Gochi Hand', cursive;
 }
-
-/* Para o título principal */
-
 
 body {
     margin: 0;
     padding: 20px;
-    background-color: #74b9ff; /* Fundo azul para destacar a "caixa" */
-    background-image: radial-gradient(#ffffff 1px, transparent 1px);
-    background-size: 30px 30px;
+    background-color: #74b9ff; /* Azul padrão */
+    transition: background-color 0.5s ease;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    overflow-x: hidden;
 }
 
-/* O Container Principal: A Grande Caixa */
+/* Efeitos de Fim de Jogo no Body */
+body.win { background-color: #2ecc71 !important; }
+body.lose { background-color: #e74c3c !important; }
+
 .arcade-container {
     background-color: var(--cartao-base);
     border: 4px solid var(--cartao-escuro);
-    padding: 40px;
+    padding: 30px;
     width: 100%;
-    max-width: 600px;
+    max-width: 500px;
     position: relative;
-    box-shadow: 20px 20px 0px rgba(0,0,0,0.2);
-    transform: rotate(-1deg); /* Leve inclinação cartonizada */
+    box-shadow: 15px 15px 0px rgba(0,0,0,0.2);
+    transform: rotate(-1deg);
 }
 
-/* Efeito de abas da caixa (topo e base) */
-.arcade-container::before, .arcade-container::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 30px;
-    background: var(--cartao-escuro);
-    left: 0;
-}
-.arcade-container::before { top: -30px; clip-path: polygon(0 100%, 10% 0, 90% 0, 100% 100%); }
-.arcade-container::after { bottom: -30px; clip-path: polygon(0 0, 10% 100%, 90% 100%, 100% 0); }
-
-/* Título estilo "Pintado na Caixa" */
 .game-title {
-    font-family: 'Bangers', system-ui; /* A fonte estilizada */
-    font-size: 3rem;
+    font-family: 'Bangers', cursive;
+    font-size: 2.5rem;
     text-align: center;
     color: var(--caneta-preta);
-    text-transform: uppercase;
-    margin-bottom: 30px;
-    border: 3px dashed var(--caneta-preta);
-    padding: 10px;
     background: var(--fita-adesiva);
+    border: 3px dashed var(--caneta-preta);
+    margin-bottom: 20px;
 }
 
-/* Painéis: Pedaços de papel colados com fita */
 .panel {
     background: var(--giz-branco);
     border: 3px solid var(--caneta-preta);
-    margin-bottom: 25px;
-    padding: 25px;
-    position: relative;
-    box-shadow: 8px 8px 0px var(--caneta-preta);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 6px 6px 0px var(--caneta-preta);
 }
 
-/* Fita adesiva decorativa nos cantos dos painéis */
-.panel::before {
-    content: "";
-    position: absolute;
-    width: 80px;
-    height: 30px;
-    background: var(--fita-adesiva);
-    top: -15px;
-    left: -20px;
-    transform: rotate(-15deg);
-    border: 1px solid rgba(0,0,0,0.1);
-}
-
-/* Etiquetas dos campos */
 .panel-label {
     display: inline-block;
     background: #ff7675;
     color: white;
-    padding: 2px 12px;
+    padding: 4px 10px;
     font-weight: bold;
     border: 2px solid var(--caneta-preta);
-    margin-bottom: 10px;
     transform: skewX(-10deg);
 }
 
-/* Input estilo "Espaço para preencher" */
 input[type="text"] {
     width: 100%;
     background: transparent;
     border: none;
-    border-bottom: 4px solid var(--caneta-preta);
+    border-bottom: 3px solid var(--caneta-preta);
     font-size: 1.5rem;
-    padding: 5px;
     outline: none;
-    color: #0984e3;
+    padding: 5px;
+    text-align: center;
 }
 
-/* Botões: Recortes de papel colorido */
-.btn-primary, .btn-reset {
-    background: #55efc4;
-    border: 3px solid var(--caneta-preta);
-    color: var(--caneta-preta);
-    font-size: 1.2rem;
-    padding: 15px;
-    width: 100%;
-    cursor: pointer;
-    font-weight: bold;
-    transition: transform 0.1s;
-    margin-top: 15px;
-    box-shadow: 4px 4px 0px var(--caneta-preta);
-}
-
-.btn-primary:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px var(--caneta-preta);
-}
-
-/* Slots de Letras: Quadradinhos de papel */
-.word-slots {
+/* Botões de Dificuldade */
+.difficulty-box {
     display: flex;
     gap: 10px;
+    margin: 10px 0;
+}
+
+.difficulty-btn {
+    flex: 1;
+    cursor: pointer;
+    background: #dfe6e9;
+    border: 2px solid var(--caneta-preta);
+    padding: 8px;
+    font-weight: bold;
+}
+
+.difficulty-btn.selected {
+    background: #a29bfe;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 0 var(--caneta-preta);
+}
+
+.btn-primary, .btn-reset {
+    width: 100%;
+    padding: 15px;
+    background: #55efc4;
+    border: 3px solid var(--caneta-preta);
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.word-slots {
+    display: flex;
     justify-content: center;
+    gap: 8px;
     flex-wrap: wrap;
     margin: 20px 0;
 }
 
 .letter-slot {
-    width: 45px;
-    height: 55px;
-    background: var(--giz-branco);
+    width: 40px;
+    height: 50px;
     border: 3px solid var(--caneta-preta);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2rem;
+    font-size: 1.8rem;
     font-weight: bold;
-    box-shadow: 4px 4px 0px var(--cartao-escuro);
+    background: white;
 }
 
-/* Vidas e Corações */
-.lives-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 1.2rem;
-}
-
-.heart-icon {
-    font-size: 1.5rem;
-    filter: grayscale(1);
-    opacity: 0.3;
-}
-
-.heart-icon.active {
-    filter: grayscale(0);
-    opacity: 1;
-    animation: bounce 0.4s infinite alternate;
-}
-
-@keyframes bounce {
-    from { transform: translateY(0); }
-    to { transform: translateY(-5px); }
-}
-
-/* Hint Toast: Balão de fala de rascunho */
-.hint-toast {
-    position: absolute;
-    top: -50px;
-    right: -30px;
-    background: #ffeaa7;
-    border: 3px solid var(--caneta-preta);
-    padding: 10px;
-    width: 150px;
-    transform: rotate(10deg);
-    z-index: 100;
-    display: none;
-}
-
-.hint-toast.show { display: block; }
-
-/* Mensagem de Jogo */
-.blink {
-    animation: blinker 1s step-start infinite;
-}
-
-@keyframes blinker {
-    50% { opacity: 0; }
+.hint-container {
+    text-align: center;
+    font-weight: bold;
+    color: #636e72;
+    border-bottom: 1px dashed #b2bec3;
+    margin-bottom: 10px;
 }
 
 .hidden { display: none; }
 
-/* Decorações extras */
-.star, .heart-deco {
-    position: fixed;
-    z-index: -1;
-    font-size: 2rem;
-    pointer-events: none;
+.blink { animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.credits-text {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--caneta-preta);
+    margin-top: 15px;
 }
