@@ -1,45 +1,19 @@
-// ============================
-// ELEMENTOS DA TELA
-// ============================
-
 const setupContainer = document.getElementById('setup-container')
 const gameContainer = document.getElementById('game-container')
-
 const wordDisplay = document.getElementById('word-display')
-
 const gameMessage = document.getElementById('game-message')
-
 const errorCount = document.getElementById('error-count')
-
 const resetBtn = document.getElementById('reset-btn')
-
-const hintText = document.getElementById('hint-text')
-
-// ============================
-// DIFICULDADE
-// ============================
+const hintText = document.getElementById('hint-text-content')
 
 let dificuldadeSelecionada = 'facil'
 
-// ============================
-// AUDIOS
-// ============================
-
 const somAcerto = new Audio('sons/acertou.mp3')
 const somErro = new Audio('sons/erro.mp3')
-
 somAcerto.volume = 0.6
 somErro.volume = 0.6
 
-// ============================
-// API
-// ============================
-
 const URL_API = 'https://api-palavras-8ptt.onrender.com'
-
-// ============================
-// SELECIONAR DIFICULDADE
-// ============================
 
 function selecionarDificuldade(nivel, botao) {
 
@@ -52,10 +26,6 @@ function selecionarDificuldade(nivel, botao) {
 
     botao.classList.add('selected')
 }
-
-// ============================
-// INICIAR JOGO
-// ============================
 
 async function iniciarJogo(event) {
 
@@ -115,10 +85,6 @@ async function iniciarJogo(event) {
     }
 }
 
-// ============================
-// BUSCAR PALAVRA
-// ============================
-
 async function buscarPalavra() {
 
     try {
@@ -135,10 +101,6 @@ async function buscarPalavra() {
         wordDisplay.innerHTML = ''
 
         hintText.innerText = `DICA: ${data.dica}`
-
-        // ============================
-        // CRIAR ESPAÇOS
-        // ============================
 
         for (let i = 0; i < data.qtde_caracteres; i++) {
 
@@ -158,10 +120,6 @@ async function buscarPalavra() {
         console.error(erro)
     }
 }
-
-// ============================
-// TENTAR LETRA
-// ============================
 
 async function tentarLetra(event) {
 
@@ -201,10 +159,6 @@ async function tentarLetra(event) {
 
             const data = await response.json()
 
-            // ============================
-            // SOM
-            // ============================
-
             if (data.posicoes.length > 0) {
 
                 somAcerto.currentTime = 0
@@ -218,27 +172,15 @@ async function tentarLetra(event) {
                 somErro.play()
             }
 
-            // ============================
-            // MOSTRAR LETRAS
-            // ============================
-
             data.posicoes.forEach(pos => {
 
                 document.getElementById(`slot-${pos}`).innerText =
                     caractere.toUpperCase()
             })
 
-            // ============================
-            // STATUS
-            // ============================
-
             errorCount.innerText = data.erros_atuais
 
             gameMessage.innerText = data.mensagem
-
-            // ============================
-            // FIM DE JOGO
-            // ============================
 
             if (data.status_jogo != 'Jogando') {
 
@@ -246,17 +188,11 @@ async function tentarLetra(event) {
 
                 input.disabled = true
 
-                // ============================
-                // DERROTA
-                // ============================
-
                 if (data.status_jogo == 'Derrota') {
 
                     gameMessage.style.color = '#ff6b6b'
 
                     document.body.classList.add('lose')
-
-                    // MOSTRAR PALAVRA
 
                     if (data.palavra) {
 
@@ -278,10 +214,6 @@ async function tentarLetra(event) {
                         ` | Palavra: ${data.palavra}`
                 }
 
-                // ============================
-                // VITÓRIA
-                // ============================
-
                 else {
 
                     gameMessage.style.color = '#7dff98'
@@ -298,10 +230,6 @@ async function tentarLetra(event) {
         }
     }
 }
-
-// ============================
-// REINICIAR
-// ============================
 
 function reiniciarJogo() {
 

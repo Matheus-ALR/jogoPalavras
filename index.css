@@ -1,4 +1,4 @@
-/* Configurações Gerais */
+/* Configurações Gerais - Tema Doodle/Papelão */
 @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Gochi+Hand&display=swap');
 
 :root {
@@ -23,11 +23,15 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 /* Efeitos de Fim de Jogo no Body */
 body.win { background-color: #2ecc71 !important; }
 body.lose { background-color: #e74c3c !important; }
+
+/* Escondendo fundo do arcade antigo */
+.grid-bg { display: none; }
 
 .arcade-container {
     background-color: var(--cartao-base);
@@ -38,6 +42,22 @@ body.lose { background-color: #e74c3c !important; }
     position: relative;
     box-shadow: 15px 15px 0px rgba(0,0,0,0.2);
     transform: rotate(-1deg);
+    z-index: 10;
+}
+
+/* Dicas */
+.hint-box {
+    text-align: center;
+    font-weight: bold;
+    color: #636e72;
+    border-bottom: 2px dashed var(--caneta-preta);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+}
+
+.hint-box span {
+    color: var(--caneta-preta);
+    font-size: 1.2rem;
 }
 
 .game-title {
@@ -48,6 +68,7 @@ body.lose { background-color: #e74c3c !important; }
     background: var(--fita-adesiva);
     border: 3px dashed var(--caneta-preta);
     margin-bottom: 20px;
+    padding: 10px;
 }
 
 .panel {
@@ -66,6 +87,7 @@ body.lose { background-color: #e74c3c !important; }
     font-weight: bold;
     border: 2px solid var(--caneta-preta);
     transform: skewX(-10deg);
+    margin-bottom: 10px;
 }
 
 input[type="text"] {
@@ -77,25 +99,49 @@ input[type="text"] {
     outline: none;
     padding: 5px;
     text-align: center;
+    margin-bottom: 15px;
 }
 
-/* Botões de Dificuldade */
-.difficulty-box {
+/* --- Botões de Dificuldade (Radio Buttons) --- */
+.difficulty-container {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.arcade-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--caneta-preta);
+}
+
+.difficulty-options {
     display: flex;
     gap: 10px;
     margin: 10px 0;
 }
 
-.difficulty-btn {
+.diff-option {
     flex: 1;
     cursor: pointer;
+}
+
+.diff-option input[type="radio"] {
+    display: none; /* Esconde o botão rádio nativo */
+}
+
+.radio-custom {
+    display: block;
     background: #dfe6e9;
     border: 2px solid var(--caneta-preta);
     padding: 8px;
     font-weight: bold;
+    text-align: center;
+    transition: all 0.2s;
 }
 
-.difficulty-btn.selected {
+/* Quando o input estiver marcado, altera o estilo do span irmão (.radio-custom) */
+.diff-option input[type="radio"]:checked + .radio-custom {
     background: #a29bfe;
     color: white;
     transform: translateY(-2px);
@@ -110,6 +156,33 @@ input[type="text"] {
     font-weight: bold;
     cursor: pointer;
     font-size: 1.1rem;
+    margin-top: 10px;
+    transition: transform 0.1s;
+}
+
+.btn-primary:active, .btn-reset:active {
+    transform: scale(0.98);
+}
+
+/* --- Área do Jogo --- */
+.player-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--caneta-preta);
+    padding-bottom: 10px;
+}
+
+.avatar {
+    font-size: 2.5rem;
+}
+
+.player-info h2 {
+    margin: 0;
+    color: var(--caneta-preta);
+    font-family: 'Bangers', cursive;
+    letter-spacing: 2px;
 }
 
 .word-slots {
@@ -130,24 +203,82 @@ input[type="text"] {
     font-size: 1.8rem;
     font-weight: bold;
     background: white;
+    text-transform: uppercase;
 }
 
-.hint-container {
+.input-wrapper {
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* --- Status Info (Vidas e Mensagens) --- */
+.status-info {
+    background: #ffeaa7;
+    border: 2px dashed var(--caneta-preta);
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.lives-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#hearts-display {
+    display: flex;
+    gap: 5px;
+}
+
+.heart-icon {
+    opacity: 0.3;
+    filter: grayscale(100%);
+    transition: all 0.3s ease;
+}
+
+.heart-icon.active {
+    opacity: 1;
+    filter: grayscale(0%);
+}
+
+.message-container {
+    margin-top: 15px;
     text-align: center;
     font-weight: bold;
-    color: #636e72;
-    border-bottom: 1px dashed #b2bec3;
-    margin-bottom: 10px;
+    font-size: 1.2rem;
 }
 
-.hidden { display: none; }
+/* Utilitários */
+.hidden { display: none !important; }
 
 .blink { animation: blink 1s infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
 .credits-text {
     text-align: center;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     color: var(--caneta-preta);
     margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Decorações do fundo */
+.decorations {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star, .heart-deco {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.6;
+    transform: rotate(15deg);
 }
